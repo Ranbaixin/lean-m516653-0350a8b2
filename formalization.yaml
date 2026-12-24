@@ -1,0 +1,342 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Sharp gaps and accumulation points for two exponential sums",
+    "description": "For integers a, b, c ≥ 2 with a ≠ c, we minimize the ratio of the larger to the smaller of a^c + c^b + b^c and c^a + a^b + b^a at each fixed distance d = |a − c|. The minimum is 113/81 at distance one and ((d+2)^2 + 8·2^d)/((d+2)^2 + 8) at all larger distances. The best uniform exponential base is (41/11)^(1/4). On pairwise distinct inputs it is 113/81. We classify all equality cases and all exceptions to the stronger estimate. At each distance the accumulation points form the half-line [exp(d), ∞). This remains true when all variables are distinct and the sums must agree modulo any prescribed finite list of moduli.",
+    "authors": [
+      "Ranbaixin"
+    ],
+    "responsible_maintainers": [
+      "Ranbaixin"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11D61",
+      "26D15",
+      "11A07"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Sharp gaps and accumulation points for two exponential sums",
+      "type": "original-proof",
+      "relationship": "other",
+      "authors": [
+        "Ranbaixin"
+      ],
+      "location": "README.md, Theorem and Proof",
+      "note": "The direct proof gives the least quotient for every distance, both optimal exponential bases, a criterion for fixed-endpoint modular tests and all accumulation points before and after imposing any fixed finite list of congruences. Earlier work in the project settled the sign and observed that a fixed finite list of moduli could not suffice on the full domain. No priority claim is made."
+    },
+    {
+      "title": "On the non-existence of distinct integer solutions for a^c + c^b − b^a = c^a − b^c + a^b",
+      "type": "web discussion",
+      "relationship": "background",
+      "id": "https://mathoverflow.net/questions/516653",
+      "contributors": [
+        {
+          "name": "John1113312",
+          "role": "problem proposer"
+        }
+      ],
+      "note": "The question asks about pairwise distinct integers at least two. Its examples include (3,2,4), (4,2,3) and the values 113 and 81. Their extremal role is proved here. The modular results address direct comparisons with a fixed finite list of moduli."
+    },
+    {
+      "title": "On the equation x^y ± y^x = ∏ n_i!",
+      "type": "paper",
+      "relationship": "background",
+      "authors": [
+        "F. Luca",
+        "M. Mignotte",
+        "Y. Roy"
+      ],
+      "id": "https://doi.org/10.1017/S0017089500030044",
+      "location": "Glasgow Mathematical Journal 42 (2000), 351–357, Lemma 2, p. 352",
+      "note": "The lemma concerns the difference of two crossed powers. It provides context for the sign argument. The six-term quotient estimates are proved directly."
+    },
+    {
+      "title": "Finite fields",
+      "type": "software",
+      "relationship": "background",
+      "authors": [
+        "Chris Hughes",
+        "Joey van Langen",
+        "Casper Putz"
+      ],
+      "id": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L564",
+      "location": "Mathlib.FieldTheory.Finite.Basic, Nat.ModEq.pow_totient",
+      "note": "Euler’s theorem gives a congruence for powers at the two fixed endpoints."
+    }
+  ],
+  "related_formalizations": [],
+  "status": {
+    "scope": "All three integers are at least two. The sums agree exactly when the endpoints agree. With unequal endpoints we give the two smallest quotients and the full classification through 3/2, the exact minimum at each distance allowing repeated variables, and the two best exponential bases. For fixed positive distance the accumulation points of the full quotient range and of the range restricted to pairwise distinct inputs form the same half-line, even under any fixed finite list of congruences. The fixed-endpoint congruence test is classified for a specific factorial family. These statements do not assert the exact infimum at each distance under the pairwise distinct restriction, a classification of every isolated quotient or an obstruction with input-dependent moduli.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "MO516653.mo516653SharpGap",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.equality_iff",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.symmetric_gap",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.fixed_distance",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.optimal_base",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.distinct_base",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.common_multiples",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.fixed_distance_congruences",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.fixed_endpoints_moduli",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.fixed_endpoints_primes",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.approach_after_sieves",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.below_exp_bounded",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO516653.accumulation_iff",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "models": [
+          "gpt-6.2-sol (xhigh)"
+        ],
+        "tool_setup": "Mathematical reasoning and Lean 4 proof development with pinned Mathlib.",
+        "prompting_notes": "An agent developed the ordered lower bound, equality case and cutoff. It split the proof according to whether the middle variable lies below the smaller endpoint."
+      },
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "models": [
+          "gpt-6.3-astra (max)"
+        ],
+        "tool_setup": "Separate mathematical review, finite exploration with exact integers, Lean 4.35.0 with pinned Mathlib, strict offline compilation and inspection of axiom dependencies.",
+        "prompting_notes": "One agent reviewed the ordered argument. Another agent adapted that proof, proved the symmetric classification and the fixed-distance estimates, derived the optimal bases and their exceptions, formalized the results and prepared the exposition. The second agent also proved the modular families and the accumulation theorem, using integer multiples of a factorial to approximate arbitrary points on the half-line while passing the tests."
+      }
+    ],
+    "notes": "Ranbaixin directed the work. OpenAI Codex agents carried out the mathematical and Lean development."
+  },
+  "fidelity": {
+    "divergences": "The integer equation is rearranged by adding b^a + b^c on both sides before passage to natural numbers. Products and fourth powers express the rational and exponential inequalities without division or rounding. Nat.dist expresses the absolute difference. The accumulation statement uses real quotients for triples ordered by a < c, with c = a + d. Its set variable ranges between the restricted and unrestricted ranges. Each of the thirteen Challenge declarations has one deliberate placeholder, excluded from the zero count for Solution.lean."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Lean checked the complete Solution file. The axiom dependencies of all thirteen declarations were inspected. Separate agents reviewed the initial ordered argument and an analytic argument on accumulation points without modular restrictions. No human peer review is claimed."
+  },
+  "alignment": {
+    "namespace": "MO516653",
+    "statements": [
+      {
+        "source": "README.md, Theorem, Relative gap, ordered case",
+        "lean": "MO516653.mo516653SharpGap",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Equation",
+        "lean": "MO516653.equality_iff",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Relative gap",
+        "lean": "MO516653.symmetric_gap",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Fixed distance",
+        "lean": "MO516653.fixed_distance",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Best exponential bounds, full domain",
+        "lean": "MO516653.optimal_base",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Best exponential bounds, distinct inputs and exceptional triples",
+        "lean": "MO516653.distinct_base",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Congruences",
+        "lean": "MO516653.common_multiples",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Congruences",
+        "lean": "MO516653.fixed_distance_congruences",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Congruences",
+        "lean": "MO516653.fixed_endpoints_moduli",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Congruences",
+        "lean": "MO516653.fixed_endpoints_primes",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Accumulation points after finite modular tests",
+        "lean": "MO516653.approach_after_sieves",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Accumulation points after finite modular tests",
+        "lean": "MO516653.below_exp_bounded",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Accumulation points after finite modular tests",
+        "lean": "MO516653.accumulation_iff",
+        "module": "Solution",
+        "status": "proved"
+      }
+    ]
+  }
+}
